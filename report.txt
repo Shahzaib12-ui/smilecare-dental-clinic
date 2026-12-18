@@ -1,0 +1,49 @@
+=== SUMMARY ===
+Log file: auth.log
+Login events: 96   Failed: 70   Accepted: 26
+
+=== FAILED LOGINS BY USERNAME ===
+  root          40
+  cjones        15
+  admin          2
+  reception      2
+  nurse          2
+  test           2
+  backup         2
+  asmith         2
+  dlee           2
+  bkhan          1
+
+=== TOP SOURCE IPs (by failed logins) ===
+  IP               fails  peak/10m  users  flag
+  203.0.113.45        40        40      1  BRUTE FORCE
+  198.51.100.23       15        15      1  BRUTE FORCE
+  192.0.2.77          14        14      7  PASSWORD SPRAY
+  10.0.5.12            1         1      1  -
+
+=== SUSPICIOUS PATTERNS (matching log lines) ===
+  [BRUTE FORCE] 203.0.113.45: 40 failures, 2026-12-14 23:10:00 to 23:11:57
+      2026-12-14T23:10:00 clinic-srv sshd[8573]: Failed password for root from 203.0.113.45 port 52433 ssh2
+      2026-12-14T23:10:03 clinic-srv sshd[5422]: Failed password for root from 203.0.113.45 port 58250 ssh2
+      2026-12-14T23:10:06 clinic-srv sshd[4598]: Failed password for root from 203.0.113.45 port 50626 ssh2
+      ... 37 more matching lines (use --all)
+  [BRUTE FORCE] 198.51.100.23: 15 failures, 2026-12-15 02:30:00 to 02:31:52
+      2026-12-15T02:30:00 clinic-srv sshd[4923]: Failed password for cjones from 198.51.100.23 port 41898 ssh2
+      2026-12-15T02:30:08 clinic-srv sshd[4946]: Failed password for cjones from 198.51.100.23 port 58591 ssh2
+      2026-12-15T02:30:16 clinic-srv sshd[2290]: Failed password for cjones from 198.51.100.23 port 42806 ssh2
+      ... 12 more matching lines (use --all)
+  [PASSWORD SPRAY] 192.0.2.77: 14 failures, 2026-12-16 03:15:00 to 03:19:20
+      2026-12-16T03:15:00 clinic-srv sshd[4770]: Failed password for invalid user admin from 192.0.2.77 port 59282 ssh2
+      2026-12-16T03:15:20 clinic-srv sshd[4608]: Failed password for invalid user reception from 192.0.2.77 port 40235 ssh2
+      2026-12-16T03:15:40 clinic-srv sshd[2163]: Failed password for invalid user nurse from 192.0.2.77 port 41929 ssh2
+      ... 11 more matching lines (use --all)
+
+=== SUCCESSFUL LOGINS AFTER FAILURES (same IP, within 10 min) ===
+  [LOW] bkhan from 10.0.5.12 after 1 failure(s)
+      2026-12-14T09:02:10 clinic-srv sshd[3803]: Failed password for bkhan from 10.0.5.12 port 57502 ssh2
+      2026-12-14T09:02:25 clinic-srv sshd[5010]: Accepted password for bkhan from 10.0.5.12 port 45354 ssh2
+  [HIGH] cjones from 198.51.100.23 after 15 failure(s)
+      2026-12-15T02:31:36 clinic-srv sshd[9479]: Failed password for cjones from 198.51.100.23 port 54794 ssh2
+      2026-12-15T02:31:44 clinic-srv sshd[2982]: Failed password for cjones from 198.51.100.23 port 48123 ssh2
+      2026-12-15T02:31:52 clinic-srv sshd[4681]: Failed password for cjones from 198.51.100.23 port 42098 ssh2
+      2026-12-15T02:32:05 clinic-srv sshd[6539]: Accepted password for cjones from 198.51.100.23 port 40689 ssh2
